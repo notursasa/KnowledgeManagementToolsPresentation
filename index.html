@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knowledge Management Tools</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            blue: '#3b82f6',
+                            purple: '#8b5cf6',
+                            pink: '#ec4899',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background-color: #f1f5f9; /* Light mode background */
+            color: #334155; /* Light mode text */
+            background-image: radial-gradient(circle at 100% 100%, #e2e8f0 0, #f1f5f9 50%, #f8fafc 100%);
+        }
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+            transform: translateX(50px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 2rem;
+            box-sizing: border-box;
+        }
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(0);
+        }
+        .slide.previous {
+            transform: translateX(-50px);
+        }
+        
+        /* Custom Scrollbar for inner overflowing content */
+        .slide-content {
+            max-height: 85vh;
+            overflow-y: auto;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-bottom: 2rem;
+        }
+        .slide-content::-webkit-scrollbar {
+            width: 6px;
+        }
+        .slide-content::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 10px;
+        }
+        .slide-content::-webkit-scrollbar-thumb:hover {
+            background-color: #94a3b8;
+        }
+
+        /* Glass Panel for Light Mode */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 1);
+            border-radius: 1rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+            color: #1e293b;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(to right, #2563eb, #7c3aed, #db2777);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        #progress-bar {
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Slides Container -->
+    <div id="deck">
+
+        <!-- Slide 1: Title -->
+        <div class="slide active">
+            <div class="slide-content text-center flex flex-col items-center justify-center h-full">
+                <div class="mb-6 inline-block p-5 rounded-full bg-blue-100 text-blue-600 text-5xl shadow-inner">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+                <h1 class="text-5xl md:text-7xl font-extrabold mb-4 tracking-tight text-slate-800">
+                    Knowledge Management <span class="gradient-text">Tools</span>
+                </h1>
+                <h2 class="text-2xl md:text-3xl font-light text-slate-600 mb-6">
+                    ISYS6674003 - Session 8
+                </h2>
+                
+                <div class="w-24 h-1 bg-gradient-to-r from-blue-500 to-purple-500 mx-auto rounded"></div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Learning Objectives -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="inline-block px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-semibold mb-4">OVERVIEW</div>
+                <h2 class="text-4xl font-bold mb-6 gradient-text">Learning Objectives</h2>
+                
+                <div class="glass-panel p-8">
+                    <ul class="space-y-5 text-slate-700 text-lg">
+                        <li class="flex items-start gap-4">
+                            <span class="flex-shrink-0 w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold">1</span>
+                            <p>Describe the key communication technologies that can be used to support knowledge sharing within an organization.</p>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <span class="flex-shrink-0 w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold">2</span>
+                            <p>Define big data, analytics and data mining and list some examples of where they would be used.</p>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <span class="flex-shrink-0 w-8 h-8 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center font-bold">3</span>
+                            <p>Define the difference between push and pull KM technologies.</p>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <span class="flex-shrink-0 w-8 h-8 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center font-bold">4</span>
+                            <p>Characterize the major virtual collaboration tools and explain how they would be implemented within an organization.</p>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <span class="flex-shrink-0 w-8 h-8 rounded-full bg-pink-100 text-pink-600 flex items-center justify-center font-bold">5</span>
+                            <p>Sketch out the major components of knowledge repository and explain its optimal use by organizations and organizational users.</p>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <span class="flex-shrink-0 w-8 h-8 rounded-full bg-pink-100 text-pink-600 flex items-center justify-center font-bold">6</span>
+                            <p>Identify emerging social media technologies and describe how they are applied in a KM context.</p>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <span class="flex-shrink-0 w-8 h-8 rounded-full bg-yellow-100 text-yellow-600 flex items-center justify-center font-bold">7</span>
+                            <p>Discuss benefits and drawbacks of using cloud computing technologies for KM.</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: The Toolkit -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2 class="text-4xl font-bold mb-2 gradient-text">Introduction: The Fragmented Landscape</h2>
+                <p class="text-xl text-slate-600 mb-8">Technology is a moving target. KM has the complication that no single tool covers all the bases. Rollet (2003) classifies KM technologies into the following suite:</p>
+                
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+                    <div class="glass-panel p-6 text-center hover:-translate-y-1 transition duration-300 cursor-default">
+                        <i class="fa-solid fa-comments text-3xl text-blue-500 mb-3"></i>
+                        <h3 class="font-semibold text-lg text-slate-800">1. Communication</h3>
+                    </div>
+                    <div class="glass-panel p-6 text-center hover:-translate-y-1 transition duration-300 cursor-default">
+                        <i class="fa-solid fa-users text-3xl text-purple-500 mb-3"></i>
+                        <h3 class="font-semibold text-lg text-slate-800">2. Collaboration</h3>
+                    </div>
+                    <div class="glass-panel p-6 text-center hover:-translate-y-1 transition duration-300 cursor-default">
+                        <i class="fa-solid fa-pen-nib text-3xl text-pink-500 mb-3"></i>
+                        <h3 class="font-semibold text-lg text-slate-800">3. Content Creation</h3>
+                    </div>
+                    <div class="glass-panel p-6 text-center hover:-translate-y-1 transition duration-300 cursor-default">
+                        <i class="fa-solid fa-folder-tree text-3xl text-green-500 mb-3"></i>
+                        <h3 class="font-semibold text-lg text-slate-800">4. Content Management</h3>
+                    </div>
+                    <div class="glass-panel p-6 text-center hover:-translate-y-1 transition duration-300 cursor-default">
+                        <i class="fa-solid fa-sliders text-3xl text-yellow-500 mb-3"></i>
+                        <h3 class="font-semibold text-lg text-slate-800">5. Adaptation</h3>
+                    </div>
+                    <div class="glass-panel p-6 text-center hover:-translate-y-1 transition duration-300 cursor-default">
+                        <i class="fa-solid fa-graduation-cap text-3xl text-red-500 mb-3"></i>
+                        <h3 class="font-semibold text-lg text-slate-800">6. E-learning</h3>
+                    </div>
+                    <div class="glass-panel p-6 text-center hover:-translate-y-1 transition duration-300 cursor-default">
+                        <i class="fa-solid fa-user-gear text-3xl text-cyan-500 mb-3"></i>
+                        <h3 class="font-semibold text-lg text-slate-800">7. Personal Tools</h3>
+                    </div>
+                    <div class="glass-panel p-6 text-center hover:-translate-y-1 transition duration-300 cursor-default">
+                        <i class="fa-solid fa-brain text-3xl text-indigo-500 mb-3"></i>
+                        <h3 class="font-semibold text-lg text-slate-800">8. Artificial Intelligence</h3>
+                    </div>
+                    <div class="glass-panel p-6 text-center hover:-translate-y-1 transition duration-300 cursor-default">
+                        <i class="fa-solid fa-globe text-3xl text-orange-500 mb-3"></i>
+                        <h3 class="font-semibold text-lg text-slate-800">9. Networking</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: The Lifecycle -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2 class="text-4xl font-bold mb-4 text-center gradient-text">KM Technologies & Organizational Culture</h2>
+                <p class="text-center text-slate-600 mb-10 max-w-3xl mx-auto">Tools operate within a continuous cycle of assessing, contextualizing, and updating knowledge.</p>
+                
+                <div class="flex flex-col md:flex-row items-stretch justify-center gap-4 relative">
+                    <!-- Phase 1 -->
+                    <div class="glass-panel p-6 flex-1 text-center border-t-4 border-t-blue-500 relative z-10">
+                        <h3 class="text-xl font-bold mb-4 text-blue-700">1. Capture & Creation</h3>
+                        <p class="text-slate-600 text-sm">Content Creation, Data Mining, Visualization, Content Management & Taxonomies.</p>
+                    </div>
+                    
+                    <div class="hidden md:flex flex-col items-center justify-center text-slate-400 relative z-0 px-2">
+                        <span class="text-xs font-semibold uppercase tracking-wider mb-1">Assess</span>
+                        <i class="fa-solid fa-arrow-right-long text-xl"></i>
+                    </div>
+
+                    <!-- Phase 2 -->
+                    <div class="glass-panel p-6 flex-1 text-center border-t-4 border-t-purple-500 relative z-10">
+                        <h3 class="text-xl font-bold mb-4 text-purple-700">2. Sharing & Dissemination</h3>
+                        <p class="text-slate-600 text-sm">Communication, Videoconferencing, Groupware, Social Media, Repositories & Cloud.</p>
+                    </div>
+
+                    <div class="hidden md:flex flex-col items-center justify-center text-slate-400 relative z-0 px-2">
+                        <span class="text-xs font-semibold uppercase tracking-wider mb-1">Contextualize</span>
+                        <i class="fa-solid fa-arrow-right-long text-xl"></i>
+                    </div>
+
+                    <!-- Phase 3 -->
+                    <div class="glass-panel p-6 flex-1 text-center border-t-4 border-t-pink-500 relative z-10">
+                        <h3 class="text-xl font-bold mb-4 text-pink-700">3. Acquisition & Application</h3>
+                        <p class="text-slate-600 text-sm">Online Learning, Workflows, Decision Support Systems (DSS), Push/Pull tech, AI.</p>
+                    </div>
+                </div>
+                
+                <div class="mt-8 flex justify-center">
+                    <div class="bg-slate-200 px-6 py-2 rounded-full flex items-center gap-3 text-slate-500 text-sm font-semibold">
+                        <i class="fa-solid fa-arrow-rotate-left"></i>
+                        <span>Update (Loop back to Capture)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Phase 1 Capture Tools -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="inline-block px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-semibold mb-4">PHASE 1:  </div>
+                <h2 class="text-4xl font-bold mb-6 gradient-text">Knowledge Capture & Creation Tools</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                    <div class="glass-panel p-8">
+                        <i class="fa-solid fa-video text-4xl text-indigo-500 mb-4"></i>
+                        <h3 class="text-2xl font-bold mb-3 text-slate-800">Remote Elicitation</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            It is possible to conduct knowledge elicitation interviews remotely using applications such as <strong>Zoom or MS Teams</strong>. These can be recorded and used later to share knowledge and to preserve this content for knowledge continuity.
+                        </p>
+                    </div>
+
+                    <div class="glass-panel p-8">
+                        <i class="fa-solid fa-diagram-project text-4xl text-green-500 mb-4"></i>
+                        <h3 class="text-2xl font-bold mb-3 text-slate-800">Concept Mapping</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            Concept mapping or diagramming tools such as <strong>MindManager, TheBrain, or Freemind</strong> visually organize the knowledge to be created and captured.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Phase 1 Big Data -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="inline-block px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-semibold mb-4">PHASE 1:  </div>
+                <h2 class="text-4xl font-bold mb-6 gradient-text">Big Data, Data Mining & Analytics</h2>
+                
+                <div class="flex flex-col md:flex-row gap-8 items-stretch">
+                    <div class="flex-1 glass-panel p-8">
+                        <p class="text-lg text-slate-700 mb-6 leading-relaxed">
+                            Data mining and knowledge discovery rely on statistical analysis (typically cluster analysis) to automatically extract predictive information from large databases. With enough inputs over a long period, models predict and forecast outcomes.
+                        </p>
+                        <div class="bg-indigo-50 border-l-4 border-indigo-500 p-6 rounded-r-lg mb-4">
+                            <h4 class="font-bold text-lg mb-2 text-indigo-800">Practical Applications:</h4>
+                            <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1">
+                                <li>Market segmentation & Customer profiling</li>
+                                <li>Fraud detection & Credit risk analysis</li>
+                                <li>Retail promotion evaluation</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="flex-1 glass-panel p-8 flex flex-col justify-center bg-gradient-to-br from-blue-50 to-purple-50 border border-blue-100">
+                        <h4 class="font-bold text-xl mb-3 text-blue-800">Market Basket Analysis: "Beer with Your Diapers"</h4>
+                        <p class="text-slate-700 mb-4 text-sm leading-relaxed">A convenience store ran a correlation check to see what consumers buy together. To their surprise, the highest correlation for an item bought at the same time as diapers for newborns was a case of beer. Why?</p>
+                        <div class="flex items-center gap-3 text-indigo-900 bg-white p-4 rounded shadow-sm">
+                            <i class="fa-solid fa-baby text-3xl"></i>
+                            <i class="fa-solid fa-plus text-slate-400"></i>
+                            <i class="fa-solid fa-beer-mug-empty text-3xl"></i>
+                            <i class="fa-solid fa-arrow-right text-slate-400 ml-auto text-xl"></i>
+                            <span class="font-semibold">Fathers running errands!</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 7: Phase 1 Collaborative Intelligence -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="inline-block px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-semibold mb-4">PHASE 1:  </div>
+                <h2 class="text-4xl font-bold mb-6 gradient-text">The Need for Collaborative Intelligence</h2>
+                
+                <div class="glass-panel p-10 text-center max-w-4xl mx-auto border-t-4 border-pink-500">
+                    <i class="fa-solid fa-brain text-5xl text-pink-500 mb-6"></i>
+                    <p class="text-xl text-slate-700 mb-6 leading-relaxed">
+                        KM's contribution lies primarily in <strong>tacit knowledge</strong> (experience and expertise), which becomes part of the organizational content to manage, together with data, records, documents, and information.
+                    </p>
+                    <div class="bg-pink-50 p-6 rounded-lg text-left">
+                        <p class="text-slate-700 mb-4">
+                            Grover (2020) notes that big data analytics can provide new perspectives on large amounts of legacy organizational content, <strong>but:</strong>
+                        </p>
+                        <p class="text-slate-800 font-bold text-lg border-l-4 border-pink-500 pl-4">
+                            "Human skills and creativity are essential to complement big data analytics. The next generation of AI integrates data-driven machine learning with prior human knowledge, common sense, and assumptions."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Content Management & Folksonomies -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="inline-block px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-semibold mb-4">PHASE 1:  </div>
+                <h2 class="text-4xl font-bold mb-6 gradient-text">Content Management & Folksonomies</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="glass-panel p-6 border-t-4 border-blue-400 hover:shadow-md transition">
+                        <h3 class="text-xl font-bold text-slate-800 mb-3"><i class="fa-solid fa-box-open text-blue-500 mr-2"></i> Content Lifespan</h3>
+                        <p class="text-slate-600 text-sm">
+                            Content management handles valuable content throughout its useful lifespan: begins with creation; handles multiple changes, merging, and repackaging; and ends with archiving.
+                        </p>
+                    </div>
+                    <div class="glass-panel p-6 border-t-4 border-purple-400 hover:shadow-md transition">
+                        <h3 class="text-xl font-bold text-slate-800 mb-3"><i class="fa-solid fa-tags text-purple-500 mr-2"></i> Metadata</h3>
+                        <p class="text-slate-600 text-sm">
+                            Literally "data about data" (tags or keywords). Includes information like source of author, date created, best purposes, annotations, and expiry dates so content can be retrieved in orderly fashion.
+                        </p>
+                    </div>
+                    <div class="glass-panel p-6 border-t-4 border-pink-400 hover:shadow-md transition">
+                        <h3 class="text-xl font-bold text-slate-800 mb-3"><i class="fa-solid fa-cloud text-pink-500 mr-2"></i> Folksonomies</h3>
+                        <p class="text-slate-600 text-sm">
+                            Organically grown taxonomies via social bookmarking. Term coined by <strong>Thomas van der Wal in 2004</strong> ("folk" + "taxonomy"). Users participate directly in storage, organization, searching, and managing web resources.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Visualization -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="inline-block px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-semibold mb-4">PHASE 1:  </div>
+                <h2 class="text-4xl font-bold mb-6 gradient-text">Visualization Tools & Knowledge Maps</h2>
+                
+                <div class="glass-panel p-8 mb-6 bg-indigo-50 border border-indigo-100">
+                    <h3 class="text-2xl font-bold text-indigo-900 mb-2">"KM is all about making knowledge visible."</h3>
+                    <p class="text-slate-700">
+                        Knowledge visualization is the use of graphic means to construct, assess, measure, convey, or apply knowledge (complex insights and experiences) so that others can make use of it.
+                    </p>
+                </div>
+
+                <div class="glass-panel p-8">
+                    <h3 class="text-xl font-bold mb-4 text-slate-800">Why Visual Representations are Better Than Textual:</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+                        <div class="bg-white p-4 rounded-lg shadow-sm text-center border border-slate-200">
+                            <i class="fa-solid fa-project-diagram text-blue-500 text-2xl mb-2"></i>
+                            <p class="text-sm font-semibold text-slate-700">Illustrate relationships</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-sm text-center border border-slate-200">
+                            <i class="fa-solid fa-magnifying-glass-chart text-purple-500 text-2xl mb-2"></i>
+                            <p class="text-sm font-semibold text-slate-700">Identify patterns</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-sm text-center border border-slate-200">
+                            <i class="fa-solid fa-microscope text-pink-500 text-2xl mb-2"></i>
+                            <p class="text-sm font-semibold text-slate-700">Present overview & details</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-sm text-center border border-slate-200">
+                            <i class="fa-solid fa-lightbulb text-yellow-500 text-2xl mb-2"></i>
+                            <p class="text-sm font-semibold text-slate-700">Support problem-solving</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-sm text-center border border-slate-200">
+                            <i class="fa-solid fa-shapes text-green-500 text-2xl mb-2"></i>
+                            <p class="text-sm font-semibold text-slate-700">Communicate different types</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Phase 2 Tools -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="inline-block px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm font-semibold mb-4">PHASE 2:  </div>
+                <h2 class="text-4xl font-bold mb-6 gradient-text">Sharing & Dissemination Tools</h2>
+                
+                <div class="glass-panel p-8 mb-8">
+                    <p class="text-lg text-slate-700 mb-4">
+                        <strong>Agarwal and Islam (2014)</strong> list several major knowledge-sharing tools:
+                    </p>
+                    <ul class="flex flex-wrap gap-3 mb-6">
+                        <li class="bg-purple-100 text-purple-800 px-4 py-2 rounded-full text-sm font-medium border border-purple-200">Collaborative physical workspaces</li>
+                        <li class="bg-purple-100 text-purple-800 px-4 py-2 rounded-full text-sm font-medium border border-purple-200">Communities of Practice (CoPs)</li>
+                        <li class="bg-purple-100 text-purple-800 px-4 py-2 rounded-full text-sm font-medium border border-purple-200">Expertise directories</li>
+                        <li class="bg-purple-100 text-purple-800 px-4 py-2 rounded-full text-sm font-medium border border-purple-200">Social networking analysis</li>
+                        <li class="bg-purple-100 text-purple-800 px-4 py-2 rounded-full text-sm font-medium border border-purple-200">Storytelling</li>
+                    </ul>
+                    <p class="text-slate-600">
+                        In addition: File-sharing (DropBox), private platforms (Yammer), Intranets. The COVID-19 pandemic created widespread knowledge sharing and collaboration over web video-conferencing platforms such as Zoom and MS Teams.
+                    </p>
+                </div>
+
+                <div class="glass-panel p-8 bg-blue-50/50">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4"><i class="fa-solid fa-users-viewfinder text-blue-500 mr-2"></i> Groupware Taxonomy</h3>
+                    <p class="text-slate-600 mb-4">Groupware represents software that helps workgroups organize activities. <strong>Coleman's (1997)</strong> taxonomy lists 12 categories, spanning Space & Time:</p>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-white p-4 rounded border border-slate-200 shadow-sm text-center">
+                            <h4 class="font-bold text-blue-700">Same Time (Synchronous)</h4>
+                            <p class="text-sm text-slate-600 mt-2">Colocated: Meetings, seminars<br>Distant: Remote meetings, webinars</p>
+                        </div>
+                        <div class="bg-white p-4 rounded border border-slate-200 shadow-sm text-center">
+                            <h4 class="font-bold text-pink-700">Different Time (Asynchronous)</h4>
+                            <p class="text-sm text-slate-600 mt-2">Colocated: Zoom recordings<br>Distant: Email, workflows</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 11: Social Media & Cloud -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="inline-block px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm font-semibold mb-4">PHASE 2:  </div>
+                <h2 class="text-4xl font-bold mb-6 gradient-text">Enterprise Social Media & Cloud</h2>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Left Column -->
+                    <div class="glass-panel p-8">
+                        <h3 class="text-2xl font-bold mb-3 text-slate-800 flex items-center gap-2">
+                            <i class="fa-solid fa-hashtag text-blue-500"></i> "KM Done Right"
+                        </h3>
+                        <p class="text-slate-600 mb-6 italic">
+                            Wladawasky-Berger (2005) notes that social networks are "knowledge management done right" as they address goals to solve problems, increase efficiency, and better achieve goals.
+                        </p>
+                        
+                        <div class="bg-blue-50 p-5 rounded-lg border border-blue-100 mb-4">
+                            <h4 class="font-bold text-blue-800 mb-2">Case Study: IBM Beehive (SocialBlue)</h4>
+                            <ul class="text-sm text-slate-700 space-y-2">
+                                <li><i class="fa-solid fa-check text-blue-500 mr-2"></i>Deployed on IBM's intranet (2007-2011).</li>
+                                <li><i class="fa-solid fa-check text-blue-500 mr-2"></i>Over 65,000 employees joined.</li>
+                                <li><i class="fa-solid fa-check text-blue-500 mr-2"></i>Purpose: Make connections, track coworkers, renew past contacts, build social capital.</li>
+                            </ul>
+                        </div>
+                        <p class="text-sm text-slate-600">Other examples: Wikis (collective co-authoring), Google Docs.</p>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="glass-panel p-8 flex flex-col justify-center">
+                        <h3 class="text-2xl font-bold mb-4 text-slate-800 flex items-center gap-2">
+                            <i class="fa-solid fa-cloud text-cyan-500"></i> Cloud Computing
+                        </h3>
+                        <p class="text-slate-600 mb-4 leading-relaxed">
+                            Content storage and delivery using the Internet for accessing data storage, servers, databases, networking, and software.
+                        </p>
+                        <div class="flex items-start gap-4 bg-white p-5 rounded-lg border border-slate-200 shadow-sm mb-4">
+                            <i class="fa-brands fa-microsoft text-4xl text-blue-600 mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-slate-800">Office 365</h4>
+                                <p class="text-sm text-slate-600 mt-1">The most widely used cloud service. Office 365 can <strong>empower employees, save time, and enable collaboration.</strong></p>
+                            </div>
+                        </div>
+                        <p class="text-sm text-slate-500 bg-slate-50 p-3 rounded border border-slate-100">
+                            * Note: Private clouds are growing in popularity and beginning to integrate KM functions (mentioned at KM World 2020).
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 12: Repositories -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="inline-block px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm font-semibold mb-4">PHASE 2:  </div>
+                <h2 class="text-4xl font-bold mb-8 gradient-text text-center">The Knowledge Repository</h2>
+                <p class="text-center text-slate-600 mb-8 max-w-2xl mx-auto">
+                    Differs from a data warehouse and an information repository primarily in the nature of the content that is stored. Most repositories contain the following elements <strong>(adapted from Tiwana, 2002)</strong>:
+                </p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                    <div class="glass-panel p-6 flex items-start gap-4 hover:border-blue-300 transition">
+                        <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center shrink-0 text-blue-600 text-xl"><i class="fa-solid fa-cube"></i></div>
+                        <div>
+                            <h4 class="text-xl font-bold text-slate-800">Declarative <span class="text-blue-500 font-semibold text-sm ml-2 bg-blue-50 px-2 py-1 rounded">Knowledge of WHAT</span></h4>
+                            <p class="text-slate-600 mt-2">Concepts, categories, definitions, assumptions.</p>
+                        </div>
+                    </div>
+                    <div class="glass-panel p-6 flex items-start gap-4 hover:border-green-300 transition">
+                        <div class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center shrink-0 text-green-600 text-xl"><i class="fa-solid fa-list-check"></i></div>
+                        <div>
+                            <h4 class="text-xl font-bold text-slate-800">Procedural <span class="text-green-600 font-semibold text-sm ml-2 bg-green-50 px-2 py-1 rounded">Knowledge of HOW</span></h4>
+                            <p class="text-slate-600 mt-2">Processes, events, activities, actions, manuals.</p>
+                        </div>
+                    </div>
+                    <div class="glass-panel p-6 flex items-start gap-4 hover:border-yellow-300 transition">
+                        <div class="w-12 h-12 rounded-full bg-yellow-100 flex items-center justify-center shrink-0 text-yellow-600 text-xl"><i class="fa-solid fa-question"></i></div>
+                        <div>
+                            <h4 class="text-xl font-bold text-slate-800">Causal <span class="text-yellow-600 font-semibold text-sm ml-2 bg-yellow-50 px-2 py-1 rounded">Knowledge of WHY</span></h4>
+                            <p class="text-slate-600 mt-2">Rationale for decisions, for rejected decisions.</p>
+                        </div>
+                    </div>
+                    <div class="glass-panel p-6 flex items-start gap-4 hover:border-pink-300 transition">
+                        <div class="w-12 h-12 rounded-full bg-pink-100 flex items-center justify-center shrink-0 text-pink-600 text-xl"><i class="fa-solid fa-map-location-dot"></i></div>
+                        <div>
+                            <h4 class="text-xl font-bold text-slate-800">Contextual <span class="text-pink-600 font-semibold text-sm ml-2 bg-pink-50 px-2 py-1 rounded">Knowledge of CARE-WHY</span></h4>
+                            <p class="text-slate-600 mt-2">Circumstances of decisions, informal knowledge, what is and what is not done, accepted norms.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 13: Phase 3 Acquire & Apply & PKM -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="inline-block px-3 py-1 bg-pink-100 text-pink-700 rounded-full text-sm font-semibold mb-4">PHASE 3:  </div>
+                <h2 class="text-4xl font-bold mb-8 gradient-text">Acquisition, Application & PKM</h2>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+                    <div class="glass-panel p-6 text-center">
+                        <i class="fa-solid fa-laptop-file text-4xl text-blue-500 mb-3"></i>
+                        <h3 class="text-lg font-bold mb-2 text-slate-800">E-Learning & DSS</h3>
+                        <p class="text-slate-600 text-sm">E-learning provides comprehension. Decision Support Systems (DSS) and workflows help apply knowledge on the job.</p>
+                    </div>
+                    <div class="glass-panel p-6 text-center">
+                        <i class="fa-solid fa-arrows-turn-to-dots text-4xl text-green-500 mb-3"></i>
+                        <h3 class="text-lg font-bold mb-2 text-slate-800">Push & Pull Tech</h3>
+                        <p class="text-slate-600 text-sm">Adaptive technologies can personalize knowledge content through either <strong>Push</strong> or <strong>Pull</strong> mechanisms.</p>
+                    </div>
+                    <div class="glass-panel p-6 text-center">
+                        <i class="fa-solid fa-robot text-4xl text-purple-500 mb-3"></i>
+                        <h3 class="text-lg font-bold mb-2 text-slate-800">AI Automations</h3>
+                        <p class="text-slate-600 text-sm">Tools derived from AI partially automate processes like text summarization, content classification, and selection.</p>
+                    </div>
+                </div>
+
+                <div class="glass-panel p-8 bg-slate-50 border-pink-200 border-2">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4 text-center">Personal Knowledge Management (PKM)</h3>
+                    <p class="text-slate-700 mb-6 text-center">
+                        Newer tools such as blogs, news aggregators, instant messaging and wikis represent a new toolset for PKM.
+                    </p>
+                    <div class="bg-white p-6 rounded-lg shadow-sm text-center italic text-slate-600 border border-slate-100 relative">
+                        <i class="fa-solid fa-quote-left text-4xl text-slate-200 absolute top-2 left-4"></i>
+                        "Definition of PKM revolve around a set of core issues: managing and supporting personal knowledge and information so that it is accessible, meaningful, and valuable to the individual; maintaining networks, contacts, and communities; making life easier and more enjoyable; and exploiting personal capital." <br>
+                        <span class="font-bold text-slate-800 not-italic block mt-3">— Higgison (2004)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 14: Conclusion -->
+        <div class="slide">
+            <div class="slide-content text-center flex flex-col items-center justify-center h-full">
+                <h2 class="text-4xl md:text-6xl font-bold mb-8 gradient-text">Sustaining the Ecosystem</h2>
+                
+                <div class="flex items-center justify-center gap-4 text-2xl md:text-4xl font-bold text-slate-800 mb-12">
+                    <span class="text-blue-600">Capture</span>
+                    <i class="fa-solid fa-arrow-right-long text-slate-400"></i>
+                    <span class="text-purple-600">Share</span>
+                    <i class="fa-solid fa-arrow-right-long text-slate-400"></i>
+                    <span class="text-pink-600">Apply</span>
+                    <i class="fa-solid fa-rotate text-slate-400 ml-4 animate-spin-slow" style="animation-duration: 4s;"></i>
+                </div>
+
+                <div class="glass-panel p-8 max-w-3xl mx-auto shadow-lg bg-white/90 border-slate-200">
+                    <p class="text-xl text-slate-700 leading-relaxed font-medium">
+                        "Technology alone is just infrastructure. A successful Knowledge Management culture continuously loops human tacit expertise with collaborative technology to make the invisible, visible."
+                    </p>
+                </div>
+
+                <div class="mt-12 text-4xl text-yellow-500 animate-bounce">
+                    <i class="fa-solid fa-lightbulb"></i>
+                </div>
+                <div class="text-2xl font-extrabold text-slate-800 mt-4 tracking-widest">THANK YOU</div>
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="fixed bottom-6 left-0 w-full flex justify-between items-center px-8 z-50 pointer-events-none">
+            <button id="prevBtn" class="pointer-events-auto bg-white hover:bg-slate-50 text-slate-800 rounded-full w-12 h-12 flex items-center justify-center shadow-md transition border border-slate-200 focus:outline-none disabled:opacity-30 disabled:cursor-not-allowed">
+                <i class="fa-solid fa-arrow-left"></i>
+            </button>
+            <div class="flex flex-col items-center bg-white/80 backdrop-blur px-4 py-1 rounded-full border border-slate-200 shadow-sm pointer-events-auto">
+                <div class="text-slate-600 font-bold font-mono"><span id="currentSlideNum">1</span> / <span id="totalSlidesNum">14</span></div>
+            </div>
+            <button id="nextBtn" class="pointer-events-auto bg-white hover:bg-slate-50 text-slate-800 rounded-full w-12 h-12 flex items-center justify-center shadow-md transition border border-slate-200 focus:outline-none disabled:opacity-30 disabled:cursor-not-allowed">
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+        
+        <!-- Progress Bar -->
+        <div class="fixed bottom-0 left-0 w-full h-1.5 bg-slate-200 z-50">
+            <div id="progress-bar" class="h-full bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 w-0"></div>
+        </div>
+
+    </div>
+
+    <!-- Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const slides = document.querySelectorAll('.slide');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const currentSlideNum = document.getElementById('currentSlideNum');
+            const totalSlidesNum = document.getElementById('totalSlidesNum');
+            const progressBar = document.getElementById('progress-bar');
+            
+            let currentIdx = 0;
+            const totalSlides = slides.length;
+            totalSlidesNum.textContent = totalSlides;
+
+            function updateSlides() {
+                slides.forEach((slide, idx) => {
+                    slide.classList.remove('active', 'previous');
+                    if (idx === currentIdx) {
+                        slide.classList.add('active');
+                    } else if (idx < currentIdx) {
+                        slide.classList.add('previous');
+                    }
+                });
+
+                // Update UI elements
+                currentSlideNum.textContent = currentIdx + 1;
+                prevBtn.disabled = currentIdx === 0;
+                nextBtn.disabled = currentIdx === totalSlides - 1;
+                
+                // Update Progress bar
+                const progress = ((currentIdx) / (totalSlides - 1)) * 100;
+                progressBar.style.width = `${progress}%`;
+            }
+
+            function goNext() {
+                if (currentIdx < totalSlides - 1) {
+                    currentIdx++;
+                    updateSlides();
+                }
+            }
+
+            function goPrev() {
+                if (currentIdx > 0) {
+                    currentIdx--;
+                    updateSlides();
+                }
+            }
+
+            // Event Listeners
+            nextBtn.addEventListener('click', goNext);
+            prevBtn.addEventListener('click', goPrev);
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight' || e.key === ' ') {
+                    goNext();
+                } else if (e.key === 'ArrowLeft') {
+                    goPrev();
+                }
+            });
+
+            // Touch support (swipe)
+            let touchStartX = 0;
+            let touchEndX = 0;
+
+            document.addEventListener('touchstart', e => {
+                touchStartX = e.changedTouches[0].screenX;
+            });
+
+            document.addEventListener('touchend', e => {
+                touchEndX = e.changedTouches[0].screenX;
+                handleSwipe();
+            });
+
+            function handleSwipe() {
+                const swipeThreshold = 50;
+                if (touchEndX < touchStartX - swipeThreshold) {
+                    goNext(); // Swipe Left -> Next
+                }
+                if (touchEndX > touchStartX + swipeThreshold) {
+                    goPrev(); // Swipe Right -> Prev
+                }
+            }
+
+            // Init
+            updateSlides();
+        });
+    </script>
+</body>
+</html>
